@@ -1,7 +1,6 @@
 # Credit-Limit-System
 
-
-This is an assignment solution of Credserv case study. Given a buyer's business type and whatever data is available about them, this 
+This is an assignment solution of the CredServ case study. Given a buyer's business type and whatever data is available about them, this 
 system outputs a recommended trade credit limit in Lakhs and explains how the specific number was reached. 
 
 ## How to Run
@@ -9,16 +8,16 @@ system outputs a recommended trade credit limit in Lakhs and explains how the sp
 pip install -r requirements.txt
 python main.py
 
-This generates fake dataset, trains the model, and runs for 3 example buyers. Output is stored in results_summary.csv.
+This generates a fake dataset, trains the model, and runs for 3 example buyers. Output is stored in results_summary.csv.
 
 
-## My Assumptions (synthetic(fake) data)
+## My Assumptions (synthetic/fake data)
 
 Since no real repayment data was provided in the problem statement, I generated 300 fake buyers
 across 5 business types (Public Limited, Private Limited, LLP, Partnership Firm, Proprietorship). 
-I made complete data for bigger businesses and smaller ones have missing fields in the data. This is in comaparison with real life scenerios as bigger companies keep records and files of everything but small shopkeepers might have limited bank statements or any other data. 
+I made complete data for bigger businesses and smaller ones have missing fields in the data. This is in comparison with real life scenarios as bigger companies keep records and files of everything, but small shopkeepers might have limited bank statements or any other data. 
 
-The number of buyers per type are not equal, it reflect that Proprietorships
+The number of buyers per type are not equal, it reflects that Proprietorships
 and Partnership Firms are far more common in real trade-credit portfolios
 than Public Limited companies.
 
@@ -59,9 +58,9 @@ If a field is missing for a buyer, adaptive_layer.py tries 3 things in
 order:
 
 1. Use a similar field instead - for example, if annual_revenue is
-   missing, GST turnover is used beacuse these two usually move together.
+   missing, GST turnover is used because these two usually move together.
 2. If that's also missing, use a typical value for that business type.
-3. If nothing works at all then just skip that field instead of a guess work.
+3. If nothing works at all then just skip that field instead of guesswork.
 
 The system also keeps count of how many fields were real (not filled in)
 out of the 12 total. Based on that count the buyer gets labeled RICH
@@ -122,7 +121,7 @@ Test on 3 different buyers through main.py:
 The full output and explanation for each one prints when you run main.py,
 and also gets saved to results_summary.csv.
 
-## Next work with more time
+## Next Steps With More Time
 
 - Use real repayment data instead of made-up outcomes
 - Add different risk rules for different industries (a paints distributor
